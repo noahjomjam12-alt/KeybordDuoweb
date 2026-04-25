@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Duo - Pair Device</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#006591",
+                        "on-primary-fixed": "#001e2f",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#131b2e",
+                        "secondary": "#5de6ff",
+                        "surface-tint": "#89ceff",
+                        "primary-fixed-dim": "#89ceff",
+                        "on-tertiary-container": "#1407ad",
+                        "on-tertiary": "#1000a9",
+                        "tertiary-container": "#8d90ff",
+                        "on-background": "#dae2fd",
+                        "surface-variant": "#2d3449",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-error": "#690005",
+                        "background": "#0b1326",
+                        "outline-variant": "#3e4850",
+                        "on-secondary-fixed-variant": "#004e5a",
+                        "on-primary": "#00344d",
+                        "secondary-container": "#00cbe6",
+                        "on-tertiary-fixed": "#07006c",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "secondary-fixed": "#a2eeff",
+                        "inverse-on-surface": "#283044",
+                        "on-primary-container": "#003751",
+                        "surface-container-highest": "#2d3449",
+                        "secondary-fixed-dim": "#2fd9f4",
+                        "on-surface": "#dae2fd",
+                        "on-secondary": "#00363e",
+                        "primary-fixed": "#c9e6ff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "primary-container": "#0ea5e9",
+                        "surface-container": "#171f33",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001f25",
+                        "tertiary": "#c0c1ff",
+                        "surface-dim": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "on-surface-variant": "#bec8d2",
+                        "outline": "#88929b",
+                        "on-secondary-container": "#00515d",
+                        "on-primary-fixed-variant": "#004c6e",
+                        "primary": "#89ceff",
+                        "surface-container-lowest": "#060e20",
+                        "surface": "#0b1326",
+                        "surface-container-high": "#222a3d",
+                        "surface-bright": "#31394d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "unit": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(13, 27, 46, 0.4);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+        .hud-glow {
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-6 py-4 w-full sticky top-0 z-50 bg-slate-950/40 backdrop-blur-xl border-white/10 docked full-width top-0 border-b shadow-[0_0_20px_rgba(14,165,233,0.1)]">
+<div class="text-2xl font-black text-sky-500 uppercase tracking-widest font-['Space_Grotesk'] tracking-tight">Duo</div>
+<div class="flex space-x-4">
+<button aria-label="security" class="text-slate-400 hover:text-sky-300 transition-colors Active: opacity-80 scale-95">
+<span class="material-symbols-outlined">security</span>
+</button>
+<button aria-label="settings" class="text-slate-400 hover:text-sky-300 transition-colors Active: opacity-80 scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button aria-label="account_circle" class="text-slate-400 hover:text-sky-300 transition-colors Active: opacity-80 scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin relative">
+<!-- Abstract HUD Background Elements -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden flex justify-center items-center z-0 opacity-20">
+<div class="w-[800px] h-[800px] rounded-full border border-sky-500/20 absolute"></div>
+<div class="w-[600px] h-[600px] rounded-full border border-sky-500/30 absolute"></div>
+<div class="w-[400px] h-[400px] rounded-full border border-sky-500/40 absolute blur-sm"></div>
+<div class="w-[2px] h-full bg-gradient-to-b from-transparent via-sky-500/10 to-transparent absolute"></div>
+<div class="h-[2px] w-full bg-gradient-to-r from-transparent via-sky-500/10 to-transparent absolute"></div>
+</div>
+<div class="z-10 w-full max-w-2xl mx-auto space-y-xl">
+<!-- Header Section -->
+<div class="text-center space-y-md">
+<h1 class="font-display-lg text-display-lg text-on-surface">Establish Secure Link</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+                    Enter a 6-digit access code or initiate a proximity search to pair with a remote Duo terminal.
+                </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Primary Action Card: Pairing Code -->
+<div class="glass-panel rounded-xl p-lg flex flex-col justify-between hud-glow md:col-span-2 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-sky-500"></div> <!-- Power Rail -->
+<div class="flex items-center space-x-sm mb-lg">
+<span class="material-symbols-outlined text-sky-400" style="font-variation-settings: 'FILL' 1;">vpn_key</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Direct Access</h2>
+</div>
+<div class="space-y-md">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block" for="pairing-code">Terminal Code</label>
+<div class="flex space-x-md">
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg px-md py-sm font-display-lg text-display-lg text-center tracking-[0.5em] text-on-surface focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50 transition-all placeholder:text-surface-variant h-20" id="pairing-code" maxlength="6" placeholder="000000" type="text"/>
+</div>
+<button class="w-full bg-sky-500 hover:bg-sky-400 text-white font-label-sm text-label-sm uppercase tracking-wider py-md rounded-lg shadow-[0_0_15px_rgba(14,165,233,0.3)] hover:shadow-[0_0_25px_rgba(14,165,233,0.5)] transition-all flex justify-center items-center space-x-sm group">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">login</span>
+<span>Authenticate Link</span>
+</button>
+</div>
+</div>
+<!-- Secondary Action Card: Find Partner -->
+<div class="glass-panel rounded-xl p-lg flex flex-col items-center justify-center text-center space-y-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant group-hover:border-sky-500/50 transition-colors relative">
+<div class="absolute inset-0 rounded-full border border-sky-400/30 animate-ping opacity-50 group-hover:opacity-100"></div>
+<span class="material-symbols-outlined text-sky-400 text-3xl">radar</span>
+</div>
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface">Find a Duo Partner</h3>
+<p class="font-body-md text-label-sm text-on-surface-variant mt-sm">Scan local network for active terminals</p>
+</div>
+<button class="bg-transparent border border-cyan-500 text-cyan-400 font-label-sm text-label-sm uppercase py-sm px-lg rounded-full hover:bg-cyan-500/10 transition-colors w-full mt-4">
+                        Initiate Scan
+                    </button>
+</div>
+<!-- Info Card -->
+<div class="glass-panel rounded-xl p-lg flex flex-col justify-center space-y-md">
+<div class="flex items-center space-x-sm text-sky-400 mb-sm">
+<span class="material-symbols-outlined text-xl">encrypted</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Zero-Trust Security</span>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-start space-x-sm">
+<span class="material-symbols-outlined text-outline text-sm mt-0.5">check_circle</span>
+<span class="font-body-md text-label-sm text-on-surface-variant">End-to-end AES-256 encryption</span>
+</li>
+<li class="flex items-start space-x-sm">
+<span class="material-symbols-outlined text-outline text-sm mt-0.5">check_circle</span>
+<span class="font-body-md text-label-sm text-on-surface-variant">Low-latency peer-to-peer routing</span>
+</li>
+<li class="flex items-start space-x-sm">
+<span class="material-symbols-outlined text-outline text-sm mt-0.5">check_circle</span>
+<span class="font-body-md text-label-sm text-on-surface-variant">Session telemetry logged locally</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</body></html>
